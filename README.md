@@ -42,49 +42,9 @@ scheduler-library/
 
 ---
 
-## Publishing to GitHub Packages
+## How to Integrate it in Your Spring Boot  Backend
 
-To publish this library to your private or public GitHub Packages registry so you can import it in any project:
-
-### 1. Update `pom.xml`
-In `pom.xml`, replace the `distributionManagement` section's URLs with your GitHub organization/repository info:
-
-```xml
-<distributionManagement>
-    <repository>
-        <id>github</id>
-        <name>GitHub Packages</name>
-        <url>https://maven.pkg.github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME</url>
-    </repository>
-</distributionManagement>
-```
-
-### 2. Configure your Maven `settings.xml`
-Ensure your local `~/.m2/settings.xml` contains your GitHub Personal Access Token (PAT) with package write permissions:
-
-```xml
-<settings>
-    <servers>
-        <server>
-            <id>github</id>
-            <username>YOUR_GITHUB_USERNAME</username>
-            <password>YOUR_GITHUB_PERSONAL_ACCESS_TOKEN</password>
-        </server>
-    </servers>
-</settings>
-```
-
-### 3. Deploy
-Run the deploy command from the `scheduler-library` directory:
-```bash
-mvn clean deploy
-```
-
----
-
-## How to Integrate it in Your Spring Boot ERP Backend
-
-Once published, you can pull this library as a dependency in your main `erp-backend`:
+Once published, you can pull this library as a dependency in your main `backend`:
 
 ```xml
 <dependency>
