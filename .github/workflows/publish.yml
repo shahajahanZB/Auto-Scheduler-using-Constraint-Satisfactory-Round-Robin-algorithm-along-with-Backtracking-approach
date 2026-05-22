@@ -12,6 +12,9 @@ jobs:
       contents: read
       packages: write
 
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true' # Opt-in to Node 24 to avoid deprecation warnings
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -23,8 +26,12 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
           server-id: github # Matches the server ID in pom.xml distributionManagement
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       - name: Publish to GitHub Packages
         run: mvn --batch-mode clean deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
+
